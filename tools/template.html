@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuclau.de — AI-First Engineering</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c11" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Ten senior engineers who find where your software delivery loses time and money, then rebuild those parts around AI. A two-week audit first, automation in production after.">
+<link rel="canonical" href="https://cuclau.de/">
+<link rel="alternate" hreflang="en" href="https://cuclau.de/">
+<link rel="alternate" hreflang="de" href="https://cuclau.de/de/">
+<link rel="alternate" hreflang="be" href="https://cuclau.de/by/">
+<link rel="alternate" hreflang="pl" href="https://cuclau.de/pl/">
+<link rel="alternate" hreflang="x-default" href="https://cuclau.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cuclau.de/">
+<meta property="og:site_name" content="Cuclau.de">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="be_BY">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:title" content="Cuclau.de — AI-First Engineering">
+<meta property="og:description" content="AI audit, workflow automation and infrastructure readiness from a ten-person senior team. Every engagement starts with a two-week audit.">
+<meta property="og:image" content="https://cuclau.de/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Cuclau.de — software rebuilt on an AI-first foundation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cuclau.de — AI-First Engineering">
+<meta name="twitter:description" content="AI audit, workflow automation and infrastructure readiness from a ten-person senior team. Every engagement starts with a two-week audit.">
+<link rel="preload" href="/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted fonts (subsets pulled from Google Fonts v-latest, weights the page actually uses:
+     Barlow 400/600, Barlow Condensed 600, JetBrains Mono 400; cyrillic subsets for the mono only —
+     Barlow has no cyrillic, Belarusian body text intentionally falls back to system sans). */
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/barlow-400-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/barlow-400-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/barlow-600-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/barlow-600-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/barlow-condensed-600-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/barlow-condensed-600-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/jetbrains-mono-400-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/jetbrains-mono-400-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/jetbrains-mono-400-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/jetbrains-mono-400-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f4f6;
+    --fg: #17181c;
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --on-accent: #ffffff;
+    --line: #17181c22;
+    --line-strong: #17181c33;
+    --fg-70: #17181cbb;
+    --fg-60: #17181c99;
+    --fg-50: #17181c88;
+    --fg-45: #17181c77;
+    --fg-40: #17181c66;
+    --accent-line: #6d28d944;
+    --accent-line-soft: #6d28d955;
+    --accent-wash: #6d28d90a;
+    --accent-80: #6d28d9cc;
+    --frost-bg: rgba(244, 244, 246, 0.22);
+    --chart-grid: #17181c14;
+    --chart-fill: #6d28d916;
+    --rgb-particle: 109, 40, 217;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0c11;
+      --fg: #ececf1;
+      --accent: #a78bfa;
+      --accent-hover: #c4b5fd;
+      --on-accent: #0b0c11;
+      --line: #ececf122;
+      --line-strong: #ececf133;
+      --fg-70: #ececf1bb;
+      --fg-60: #ececf199;
+      --fg-50: #ececf188;
+      --fg-45: #ececf177;
+      --fg-40: #ececf166;
+      --accent-line: #a78bfa44;
+      --accent-line-soft: #a78bfa55;
+      --accent-wash: #a78bfa0f;
+      --accent-80: #a78bfacc;
+      --frost-bg: rgba(11, 12, 17, 0.22);
+      --chart-grid: #ececf114;
+      --chart-fill: #a78bfa1c;
+      --rgb-particle: 167, 139, 250;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { position: relative; overflow-x: hidden; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  ::selection { background: #a78bfa55; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes ybFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* ---- header ---- */
+  header.site {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+  }
+  .head-right { display: flex; align-items: center; gap: 24px; }
+  .langs { display: flex; border: 1px solid var(--line-strong); }
+  .langs a {
+    background: transparent;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; padding: 7px 12px; color: var(--fg-50);
+  }
+  .langs a:hover { color: var(--accent); }
+  .langs a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: 22px; letter-spacing: 0.14em;
+  }
+  .logo .dot { color: var(--accent); }
+  .tagline { font-size: 12px; letter-spacing: 0.1em; color: var(--fg-50); }
+
+  /* ---- particle mesh ----
+     Spans the whole document (JS sizes it), crisp in the open margins.
+     The content column frosts it instead: backdrop-filter on the main .wrap
+     blurs only the pixels passing underneath the content — frosted glass,
+     not a blurred canvas. Knobs: --frost-blur (softness) and --frost-bg
+     (how much the column tints toward the page background). */
+  :root { --frost-blur: 4px; }
+  #particles {
+    position: absolute; top: 0; left: 0; width: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  body > .wrap {
+    backdrop-filter: blur(var(--frost-blur));
+    -webkit-backdrop-filter: blur(var(--frost-blur));
+    background: var(--frost-bg);
+  }
+
+  /* ---- hero ---- */
+  .hero-shell { position: relative; z-index: 1; }
+  .hero { padding: 110px 0 100px; animation: ybFade 0.8s ease both; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--accent-line-soft); padding: 6px 14px;
+    font-size: 12px; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .eyebrow i { width: 6px; height: 6px; background: var(--accent); display: inline-block; }
+  .hero h1 {
+    font-size: clamp(46px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.01em;
+    margin: 28px 0 24px; max-width: 900px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { font-size: 19px; line-height: 1.6; max-width: 560px; color: var(--fg-70); margin: 0 0 40px; }
+  .cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    background: var(--accent); color: var(--on-accent);
+    font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 16px;
+    padding: 15px 32px; letter-spacing: 0.04em; border: none;
+    display: inline-block; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .cta-note { font-size: 12px; color: var(--fg-45); }
+
+  /* ---- section headings ---- */
+  section { scroll-margin-top: 24px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .kicker { font-size: 12px; letter-spacing: 0.12em; color: var(--accent); }
+  .sec-head h2 { font-size: 40px; margin: 0; }
+  .pad-top { padding-top: 110px; }
+
+  /* ---- services ---- */
+  .services {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .services > div {
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 32px 28px;
+  }
+  .services > div:hover { background: var(--accent-wash); }
+  .services .num { font-size: 12px; color: var(--accent); margin-bottom: 14px; }
+  .services .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 26px; margin-bottom: 10px; }
+  .services .desc { font-size: 15px; line-height: 1.55; color: var(--fg-60); }
+
+  /* ---- method ---- */
+  .sec-intro { font-size: 16px; color: var(--fg-60); max-width: 560px; margin: 0 0 32px; }
+  .methods {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .methods > div {
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 26px 24px;
+  }
+  .methods > div:hover { background: var(--accent-wash); }
+  .methods .tag { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
+  .methods .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 23px; margin-bottom: 8px; }
+  .methods .desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-60); }
+
+  /* ---- cost-of-waiting chart ---- */
+  .chart-box { border: 1px solid var(--line); position: relative; padding: 36px 32px 24px; }
+  .chart-box svg { width: 100%; height: auto; display: block; font-family: 'JetBrains Mono', monospace; }
+  .chart-grid line { stroke: var(--chart-grid); }
+  .chart-area { fill: var(--chart-fill); }
+  .chart-line-base { stroke: var(--fg); }
+  .chart-line-ai { stroke: var(--accent); }
+  .chart-dot-base { fill: var(--fg); }
+  .chart-dot-ai { fill: var(--accent); }
+  .chart-lbl-base { fill: var(--fg); }
+  .chart-lbl-ai { fill: var(--accent); }
+  .chart-lbl-gap { fill: var(--accent-80); }
+  .chart-axis { fill: var(--fg-45); }
+  .chart-note { font-size: 11px; letter-spacing: 0.06em; color: var(--fg-40); margin-top: 14px; }
+
+  /* ---- process ---- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .steps > div { padding: 30px 24px 30px 20px; border-right: 1px dashed var(--line); }
+  .steps .num { font-size: 26px; color: var(--accent); margin-bottom: 12px; }
+  .steps .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 24px; margin-bottom: 8px; }
+  .steps .desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-60); }
+
+  /* ---- framed box with corner marks ---- */
+  .framed { border: 1px solid var(--accent-line); position: relative; }
+  .corner { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); }
+  .c-tl { top: -9px; left: -6px; }
+  .c-tr { top: -9px; right: -6px; }
+  .c-bl { bottom: -10px; left: -6px; }
+  .c-br { bottom: -10px; right: -6px; }
+
+  .stats { padding: 56px 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .stats .value {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: clamp(48px, 6vw, 84px); line-height: 1; color: var(--accent);
+  }
+  .stats .label { font-size: 12px; letter-spacing: 0.1em; margin-top: 12px; color: var(--fg-60); }
+
+  /* ---- the edge ---- */
+  .edge { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .edge h2 { font-size: 44px; line-height: 1.05; margin: 12px 0 16px; }
+  .edge p { font-size: 16px; line-height: 1.6; color: var(--fg-60); margin: 0; }
+  .edge-list { border-left: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
+  .edge-list > li {
+    display: flex; gap: 20px; align-items: baseline;
+    padding: 20px 0 20px 28px; border-bottom: 1px dashed var(--line);
+  }
+  .edge-list .tag { font-size: 12px; color: var(--accent); flex-shrink: 0; width: 88px; }
+  .edge-list .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 22px; margin: 0; }
+  .edge-list .desc { font-size: 14.5px; line-height: 1.5; color: var(--fg-60); margin-top: 4px; }
+
+  /* ---- coverage ---- */
+  .coverage {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .coverage > li {
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 26px 22px; min-height: 130px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .coverage > li:hover { background: var(--accent-wash); }
+  .coverage .num { font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .coverage .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 6px; }
+  .coverage .desc { font-size: 13.5px; line-height: 1.5; color: var(--fg-60); }
+
+  .team { grid-template-columns: repeat(3, 1fr); }
+  .team > li { padding: 0; min-height: 0; display: block; }
+  .team > li:hover { background: none; }
+  .team .portrait {
+    display: block; width: 100%; aspect-ratio: 1 / 1;
+    background: var(--accent-wash); border-bottom: 1px solid var(--line);
+  }
+  .team .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .team .portrait.is-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: none; font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; letter-spacing: 0.16em; color: var(--fg-40);
+  }
+  .team .body { padding: 20px 22px 24px; }
+  .team .num { font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .team .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 22px; margin: 8px 0 6px; }
+  .team .desc { font-size: 13.5px; line-height: 1.5; color: var(--fg-60); }
+
+  /* ---- contact ---- */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px;
+    border: 1px solid var(--line); padding: 52px 44px; position: relative;
+  }
+  .contact-grid h2 { font-size: 44px; margin: 12px 0 16px; line-height: 1.05; }
+  .contact-grid p { font-size: 16px; line-height: 1.6; color: var(--fg-60); margin: 0; }
+  .contact-mail {
+    font-size: 12px; letter-spacing: 0.08em; margin-top: 24px; color: var(--fg-45);
+    line-height: 1.9;
+  }
+  form { display: flex; flex-direction: column; gap: 18px; }
+  label {
+    display: flex; flex-direction: column; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; color: var(--fg-50);
+  }
+  input, textarea {
+    border: 1px solid var(--line-strong); background: transparent;
+    padding: 13px 14px; font-family: 'Barlow', sans-serif; font-size: 16px;
+    color: inherit; outline: none; border-radius: 0;
+  }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  form .btn { align-self: flex-start; }
+  .sent {
+    display: none; align-items: center; justify-content: center; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent);
+    border: 1px dashed var(--accent-line-soft); padding: 40px; line-height: 1.6;
+  }
+  .is-sent form { display: none; }
+  .is-sent .sent { display: flex; }
+
+  footer.site {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; padding: 28px 0 40px; border-top: 1px solid var(--line);
+  }
+  footer.site .logo { font-size: 18px; }
+  footer.site .legal { font-size: 11.5px; letter-spacing: 0.08em; color: var(--fg-40); }
+  footer.site .footer-mail { font-size: 11.5px; letter-spacing: 0.08em; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1100px) {
+    .coverage { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 980px) {
+    .services, .stats, .methods { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .edge { grid-template-columns: 1fr; gap: 32px; }
+    .edge-list { border-left: none; }
+    .edge-list > li { padding-left: 0; }
+  }
+  @media (max-width: 760px) {
+    .coverage { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 72px 0 64px; }
+    .pad-top { padding-top: 72px; }
+    .services, .stats, .steps, .methods { grid-template-columns: 1fr; }
+    .stats { padding: 36px 24px; }
+    .chart-box { padding: 24px 16px 18px; }
+    .contact-grid { padding: 36px 24px; }
+    .sec-head h2 { font-size: 32px; }
+    .contact-grid h2 { font-size: 34px; }
+    .edge h2 { font-size: 34px; }
+    .tagline { display: none; }
+  }
+  @media (max-width: 480px) {
+    .coverage { grid-template-columns: 1fr; }
+    .coverage > li { min-height: 0; }
+    .edge-list > li { flex-direction: column; gap: 6px; }
+    .edge-list .tag { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<div class="hero-shell">
+  <div class="wrap">
+    <header class="site">
+      <div class="logo">CUCLAU<span class="dot">.</span>DE</div>
+      <div class="head-right">
+        <div class="tagline mono">AI-FIRST ENGINEERING</div>
+        <nav class="langs mono" aria-label="Language">
+          <a data-lang="en" href="/" hreflang="en" aria-current="page">EN</a>
+          <a data-lang="de" href="/de/" hreflang="de">DE</a>
+          <a data-lang="by" href="/by/" hreflang="be">BY</a>
+          <a data-lang="pl" href="/pl/" hreflang="pl">PL</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow mono"><i></i><span data-i18n="badge">AI TRANSFORMATION, RUN BY ENGINEERS</span></div>
+      <h1><span data-i18n="heroA">Software, rebuilt on an </span><em data-i18n="heroHl">AI-first</em><span data-i18n="heroB"> foundation.</span></h1>
+      <p data-i18n="heroP">We're ten senior engineers who find where your software delivery loses time and money, then rebuild those parts around AI. An engagement starts with a two-week audit and ends with automation running in production.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact" data-i18n="cta">Book a two-week audit</a>
+        <span class="cta-note mono" data-i18n="heroStats">The people who reply are the ones who'll do the work.</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="services">
+    <div class="sec-head">
+      <span class="kicker mono" data-i18n="servicesKicker">/ SERVICES</span>
+      <h2 data-i18n="servicesTitle">What we do</h2>
+    </div>
+    <div class="services" data-i18n-list="services">
+      <div>
+        <div class="num mono">01 / AUDIT</div>
+        <div class="title">AI Audit</div>
+        <div class="desc">Two weeks inside your repos, pipelines and ticket history. You get a ranked list of automation targets, each with an estimated saving and a rough cost to build.</div>
+      </div>
+      <div>
+        <div class="num mono">02 / AUTOMATE</div>
+        <div class="title">Workflow Automation</div>
+        <div class="desc">We build what the audit found: automated delivery pipelines, code review, testing, and the business processes around them. Agents where they earn their keep, ordinary scripts everywhere else.</div>
+      </div>
+      <div>
+        <div class="num mono">03 / INFRA</div>
+        <div class="title">Infrastructure Readiness</div>
+        <div class="desc">Model access, data plumbing, monitoring and cost control, so the AI systems we build keep working after we hand them over.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="methodKicker">/ METHOD</span>
+      <h2 data-i18n="methodTitle">How we build</h2>
+    </div>
+    <p class="sec-intro" data-i18n="methodIntro">Six practices we use on every engagement, and what each one means for you in practice.</p>
+    <div class="methods" data-i18n-list="methods">
+      <div>
+        <div class="tag mono">SDD</div>
+        <div class="title">Spec-Driven Development</div>
+        <div class="desc">We write the spec first, then hold generated code to it. When requirements change we regenerate against the new spec instead of patching, so the codebase never drifts from what was agreed.</div>
+      </div>
+      <div>
+        <div class="tag mono">AGENTIC FLOW</div>
+        <div class="title">Agentic Workflows</div>
+        <div class="desc">Pipelines of AI agents that plan, execute and check work in sequence. Your people review the results and make the calls instead of retyping data between tools.</div>
+      </div>
+      <div>
+        <div class="tag mono">RAG</div>
+        <div class="title">Retrieval-Augmented Systems</div>
+        <div class="desc">We wire models into your documents, tickets and databases, so answers come from your company's knowledge instead of a model's guesswork.</div>
+      </div>
+      <div>
+        <div class="tag mono">MCP</div>
+        <div class="title">Tool &amp; System Integration</div>
+        <div class="desc">One standard protocol between models and your CRM, ERP and CI/CD. Swap a tool or a model later and the integration survives.</div>
+      </div>
+      <div>
+        <div class="tag mono">EVALS</div>
+        <div class="title">Evals &amp; Guardrails</div>
+        <div class="desc">Before an AI behavior ships, it has to pass a test suite with criteria we agree on together. Anything that can't be measured doesn't go to production.</div>
+      </div>
+      <div>
+        <div class="tag mono">CONTEXT ENG</div>
+        <div class="title">Context Engineering</div>
+        <div class="desc">Prompts, memory and data flow designed as one system. In our experience this is most of the difference between a flashy demo and something still working in month six.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gap" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="gapKicker">/ THE GAP</span>
+      <h2 data-i18n="gapTitle">What waiting costs you</h2>
+    </div>
+    <p class="sec-intro" data-i18n="gapIntro">The shape is the same in every audit we run: the cost of the current process keeps climbing, while an automated one levels off after a short ramp-up. How wide the gap gets differs from company to company, and that is exactly what the audit measures.</p>
+    <div class="chart-box">
+      <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
+      <span class="corner c-bl">+</span><span class="corner c-br">+</span>
+      <svg viewBox="0 0 800 340" role="img" aria-label="Relative operating cost over 24 months: the current process keeps climbing, an automated one levels off after a short ramp-up; the gap between the lines is what the audit measures.">
+        <g class="chart-grid">
+          <line x1="60" y1="40" x2="60" y2="280"></line>
+          <line x1="60" y1="280" x2="760" y2="280"></line>
+          <line x1="60" y1="220" x2="760" y2="220" stroke-dasharray="3 5"></line>
+          <line x1="60" y1="160" x2="760" y2="160" stroke-dasharray="3 5"></line>
+          <line x1="60" y1="100" x2="760" y2="100" stroke-dasharray="3 5"></line>
+          <line x1="60" y1="40" x2="760" y2="40" stroke-dasharray="3 5"></line>
+        </g>
+        <path class="chart-area" d="M60,270 C250,248 480,180 760,64 L760,218 C600,222 440,232 320,248 C220,261 140,266 60,270 Z"></path>
+        <path class="chart-line-base" d="M60,270 C250,248 480,180 760,64" fill="none" stroke-width="2"></path>
+        <path class="chart-line-ai" d="M60,270 C140,266 220,261 320,248 C440,232 600,222 760,218" fill="none" stroke-width="2"></path>
+        <circle class="chart-dot-base" cx="760" cy="64" r="4"></circle>
+        <circle class="chart-dot-ai" cx="760" cy="218" r="4"></circle>
+        <text class="chart-lbl-base" x="470" y="96" font-size="12" letter-spacing="1" data-i18n="gapLine1">CURRENT PROCESS</text>
+        <text class="chart-lbl-ai" x="500" y="250" font-size="12" letter-spacing="1" data-i18n="gapLine2">AFTER AUTOMATION</text>
+        <text class="chart-lbl-gap" x="530" y="168" font-size="12" letter-spacing="1" data-i18n="gapLine3">THE GAP IS YOUR UPSIDE</text>
+        <text class="chart-axis" x="60" y="306" font-size="11" data-i18n="gapX0">MONTH 0</text>
+        <text class="chart-axis" x="390" y="306" font-size="11">12</text>
+        <text class="chart-axis" x="726" y="306" font-size="11">24</text>
+        <text class="chart-axis" x="60" y="30" font-size="11" data-i18n="gapY">RELATIVE OPERATING COST</text>
+      </svg>
+      <div class="chart-note mono" data-i18n="gapNote">THE CURVE IS ILLUSTRATIVE. THE AUDIT PUTS YOUR OWN NUMBERS ON THESE AXES.</div>
+    </div>
+  </section>
+
+  <section id="process" class="pad-top">
+    <div class="sec-head">
+      <span class="kicker mono" data-i18n="processKicker">/ PROCESS</span>
+      <h2 data-i18n="processTitle">How transformation runs</h2>
+    </div>
+    <div class="steps" data-i18n-list="steps">
+      <div>
+        <div class="num mono">01</div>
+        <div class="title">Audit</div>
+        <div class="desc">Two weeks inside your workflows, repos and tickets. You get a ranked map of automation targets with the expected saving on each.</div>
+      </div>
+      <div>
+        <div class="num mono">02</div>
+        <div class="title">Blueprint</div>
+        <div class="desc">Target architecture and a rollout order: what changes first, what it depends on, and what each step costs.</div>
+      </div>
+      <div>
+        <div class="num mono">03</div>
+        <div class="title">Automate</div>
+        <div class="desc">We build and ship the pipelines, agents and integrations from the blueprint, then run them next to your team until they hold up under real load.</div>
+      </div>
+      <div>
+        <div class="num mono">04</div>
+        <div class="title">Scale</div>
+        <div class="desc">Handover, training and monitoring, with one goal: you stop needing us.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="edge" class="pad-top">
+    <div class="edge">
+      <div>
+        <span class="kicker mono" data-i18n="edgeKicker">/ THE EDGE</span>
+        <h2 data-i18n="edgeTitle">AI-native from day one. Idea to production, one team.</h2>
+        <p data-i18n="edgeIntro">Cuclau.de was started by five engineers who spent years shipping software the traditional way and decided the AI-first way deserved a company built around it from scratch. The same ten people take a raw idea through architecture, build and production, and have done so across fintech, logistics, retail, healthcare and manufacturing.</p>
+      </div>
+      <ul class="edge-list" data-i18n-list="edge">
+        <li>
+          <span class="tag mono">DAY 1</span>
+          <div>
+            <h3 class="title">AI-first since founding</h3>
+            <div class="desc">Every process, tool and hire here was chosen with AI already in the loop. There was never an old way of working to unlearn.</div>
+          </div>
+        </li>
+        <li>
+          <span class="tag mono">IDEA → PROD</span>
+          <div>
+            <h3 class="title">Full path, one team</h3>
+            <div class="desc">You explain the business problem once. The people who hear it are the same ones who design, build and deploy the answer.</div>
+          </div>
+        </li>
+        <li>
+          <span class="tag mono">INDUSTRIES</span>
+          <div>
+            <h3 class="title">Cross-industry depth</h3>
+            <div class="desc">Between us we've shipped systems in fintech, logistics, retail, healthcare and manufacturing. Patterns from one industry keep paying off in the next.</div>
+          </div>
+        </li>
+        <li>
+          <span class="tag mono">TECH EDGE</span>
+          <div>
+            <h3 class="title">Always on the frontier</h3>
+            <div class="desc">New models, protocols and tooling get tried here within weeks of release. Whatever survives our own daily use is what we bring to client work.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="results" class="pad-top">
+    <div class="framed stats" data-i18n-list="stats">
+      <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
+      <span class="corner c-bl">+</span><span class="corner c-br">+</span>
+      <div>
+        <div class="value">−70%</div>
+        <div class="label mono">DELIVERY TIME, RECENT PROJECTS</div>
+      </div>
+      <div>
+        <div class="value">−65%</div>
+        <div class="label mono">DEVELOPMENT COST, RECENT PROJECTS</div>
+      </div>
+      <div>
+        <div class="value">10</div>
+        <div class="label mono">SENIOR ENGINEERS, NO MIDDLE LAYERS</div>
+      </div>
+    </div>
+    <div class="chart-note mono" data-i18n="statsNote">MEASURED ON OUR OWN ENGAGEMENTS SO FAR. THE AUDIT ESTIMATES WHAT THE SAME APPROACH DOES FOR YOUR STACK.</div>
+  </section>
+
+  <section id="coverage" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="coverageKicker">/ COVERAGE</span>
+      <h2 data-i18n="coverageTitle">Everything covered. One team.</h2>
+    </div>
+    <p class="sec-intro" data-i18n="coverageIntro">Every discipline a project needs sits inside the same ten people: project management, product, development, data, infrastructure and QA. Nothing is subcontracted, and nothing falls into the gap between vendors.</p>
+    <ul class="coverage" data-i18n-list="coverage">
+      <li>
+        <span class="num mono">A</span>
+        <div>
+          <h3 class="title">Project Management</h3>
+          <div class="desc">Scope, cadence and delivery, run by people who ship AI systems every week.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num mono">B</span>
+        <div>
+          <h3 class="title">Product &amp; Design</h3>
+          <div class="desc">Strategy, UX and interface work that turns a business idea into a product worth validating.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num mono">C</span>
+        <div>
+          <h3 class="title">Development</h3>
+          <div class="desc">Spec-driven, agent-assisted engineering that holds up in production.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num mono">D</span>
+        <div>
+          <h3 class="title">Data &amp; ML</h3>
+          <div class="desc">Pipelines, models, RAG and evals. The intelligence layer, built and then actually measured.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num mono">E</span>
+        <div>
+          <h3 class="title">Infrastructure</h3>
+          <div class="desc">Cloud, CI/CD and monitoring, from the first deploy through day-to-day operations.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num mono">F</span>
+        <div>
+          <h3 class="title">QA</h3>
+          <div class="desc">Automated test suites, AI-behavior evals and release gates on everything we ship.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="team" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="teamKicker">/ TEAM</span>
+      <h2 data-i18n="teamTitle">Who you'll work with</h2>
+    </div>
+    <p class="sec-intro" data-i18n="teamIntro">Cuclau.de is ten people, with no account managers in between. These five founded it; you'll know the rest by name within the first week.</p>
+    <ul class="coverage team" data-i18n-list="team">
+      <li>
+        <picture class="portrait">
+          <source type="image/webp" srcset="/images/team/mikita-anisimau.webp 360w, /images/team/mikita-anisimau@2x.webp 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw">
+          <img src="/images/team/mikita-anisimau.jpg" srcset="/images/team/mikita-anisimau.jpg 360w, /images/team/mikita-anisimau@2x.jpg 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw" width="360" height="360" loading="lazy" decoding="async" alt="Mikita Anisimau, co-founder and CEO of Cuclau.de">
+        </picture>
+        <div class="body">
+          <span class="num mono">01</span>
+          <h3 class="title">Mikita Anisimau</h3>
+          <div class="desc">CEO. Scopes every engagement personally and stays your point of contact through delivery.</div>
+        </div>
+      </li>
+      <li>
+        <picture class="portrait">
+          <source type="image/webp" srcset="/images/team/leanid-kopats.webp 360w, /images/team/leanid-kopats@2x.webp 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw">
+          <img src="/images/team/leanid-kopats.jpg" srcset="/images/team/leanid-kopats.jpg 360w, /images/team/leanid-kopats@2x.jpg 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw" width="360" height="360" loading="lazy" decoding="async" alt="Leanid Kopats, co-founder and CTO of Cuclau.de">
+        </picture>
+        <div class="body">
+          <span class="num mono">02</span>
+          <h3 class="title">Leanid Kopats</h3>
+          <div class="desc">CTO. Owns the architecture and the engineering side of every audit.</div>
+        </div>
+      </li>
+      <li>
+        <picture class="portrait">
+          <source type="image/webp" srcset="/images/team/artur-klimovich.webp 360w, /images/team/artur-klimovich@2x.webp 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw">
+          <img src="/images/team/artur-klimovich.jpg" srcset="/images/team/artur-klimovich.jpg 360w, /images/team/artur-klimovich@2x.jpg 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw" width="360" height="360" loading="lazy" decoding="async" alt="Artur Klimovich, co-founder and Chief AI Officer of Cuclau.de">
+        </picture>
+        <div class="body">
+          <span class="num mono">03</span>
+          <h3 class="title">Artur Klimovich</h3>
+          <div class="desc">Chief AI Officer. Decides which models, agents and protocols make it into client work.</div>
+        </div>
+      </li>
+      <li>
+        <div class="portrait is-placeholder" aria-hidden="true">AB</div>
+        <div class="body">
+          <span class="num mono">04</span>
+          <h3 class="title">Andrei Bahdanovich</h3>
+          <div class="desc">Chief Product Officer. Turns business problems into specs that engineers can be held to.</div>
+        </div>
+      </li>
+      <li>
+        <picture class="portrait">
+          <source type="image/webp" srcset="/images/team/yauheni-bakhar.webp 360w, /images/team/yauheni-bakhar@2x.webp 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw">
+          <img src="/images/team/yauheni-bakhar.jpg" srcset="/images/team/yauheni-bakhar.jpg 360w, /images/team/yauheni-bakhar@2x.jpg 720w" sizes="(max-width: 480px) 100vw, (max-width: 760px) 50vw, 33vw" width="360" height="360" loading="lazy" decoding="async" alt="Yauheni Bakhar, co-founder and Chief Data Officer of Cuclau.de">
+        </picture>
+        <div class="body">
+          <span class="num mono">05</span>
+          <h3 class="title">Yauheni Bakhar</h3>
+          <div class="desc">Chief Data Officer. Owns the data pipelines, RAG systems and evals behind everything we ship.</div>
+        </div>
+      </li>
+      <li>
+        <div class="portrait is-placeholder" aria-hidden="true">+5</div>
+        <div class="body">
+          <span class="num mono">+5</span>
+          <h3 class="title">…and five more engineers</h3>
+          <div class="desc">Senior developers across backend, frontend, data and infrastructure. No juniors learning on your budget.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" style="padding: 110px 0 90px;">
+    <div class="contact-grid">
+      <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
+      <span class="corner c-bl">+</span><span class="corner c-br">+</span>
+      <div>
+        <span class="kicker mono" data-i18n="contactKicker">/ CONTACT</span>
+        <h2 data-i18n="contactTitle">Tell us what's slowing you down.</h2>
+        <p data-i18n="contactIntro">One message is enough. You'll get a reply from one of the founders within a business day, usually with a proposed audit scope rather than a sales pitch.</p>
+        <div class="contact-mail mono"><span data-i18n="orEmail">OR EMAIL US DIRECTLY</span><br><a href="mailto:contact@cuclau.de">CONTACT@CUCLAU.DE</a></div>
+      </div>
+      <div id="contact-box">
+        <form id="contact-form" novalidate>
+          <label><span data-i18n="nameL">NAME</span>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-placeholder="namePh" required>
+          </label>
+          <label><span data-i18n="emailL">WORK EMAIL</span>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" data-i18n-placeholder="emailPh" required>
+          </label>
+          <label><span data-i18n="msgL">WHAT DO YOU NEED?</span>
+            <textarea id="f-msg" name="message" rows="4" placeholder="In a sentence or two: what should move faster?" data-i18n-placeholder="msgPh" required></textarea>
+          </label>
+          <button class="btn" type="submit" data-i18n="send">Send</button>
+        </form>
+        <div class="sent" data-i18n="sentMsg">YOUR EMAIL APP SHOULD NOW BE OPEN WITH THE MESSAGE READY — JUST HIT SEND. IF IT ISN'T, WRITE TO CONTACT@CUCLAU.DE.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="logo">CUCLAU<span class="dot">.</span>DE</div>
+    <a class="footer-mail mono" href="mailto:contact@cuclau.de">CONTACT@CUCLAU.DE</a>
+    <div class="legal mono" data-i18n="copyright">© 2026 CUCLAU.DE · AI-FIRST DEVELOPMENT &amp; TRANSFORMATION</div>
+  </footer>
+
+</div>
+
+<!-- NOTE: the sameAs profile URLs below are PLACEHOLDERS (socials not created yet, 2026-08).
+     Replace with the real LinkedIn/GitHub/X URLs once the accounts exist. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cuclau.de/#org",
+      "name": "Cuclau.de",
+      "url": "https://cuclau.de/",
+      "logo": "https://cuclau.de/images/logo.png",
+      "email": "contact@cuclau.de",
+      "sameAs": [
+        "https://www.linkedin.com/company/cuclaude",
+        "https://github.com/cuclaude",
+        "https://x.com/cuclaude"
+      ],
+      "description": "AI-first software development and transformation: AI audit, workflow automation and infrastructure readiness.",
+      "slogan": "Software, rebuilt on an AI-first foundation.",
+      "employee": [
+        {
+          "@type": "Person",
+          "name": "Mikita Anisimau",
+          "jobTitle": "Chief Executive Officer",
+          "image": "https://cuclau.de/images/team/mikita-anisimau@2x.jpg",
+          "worksFor": { "@id": "https://cuclau.de/#org" }
+        },
+        {
+          "@type": "Person",
+          "name": "Leanid Kopats",
+          "jobTitle": "Chief Technology Officer",
+          "image": "https://cuclau.de/images/team/leanid-kopats@2x.jpg",
+          "worksFor": { "@id": "https://cuclau.de/#org" }
+        },
+        {
+          "@type": "Person",
+          "name": "Artur Klimovich",
+          "jobTitle": "Chief AI Officer",
+          "image": "https://cuclau.de/images/team/artur-klimovich@2x.jpg",
+          "worksFor": { "@id": "https://cuclau.de/#org" }
+        },
+        {
+          "@type": "Person",
+          "name": "Andrei Bahdanovich",
+          "jobTitle": "Chief Product Officer",
+          "worksFor": { "@id": "https://cuclau.de/#org" }
+        },
+        {
+          "@type": "Person",
+          "name": "Yauheni Bakhar",
+          "jobTitle": "Chief Data Officer",
+          "image": "https://cuclau.de/images/team/yauheni-bakhar@2x.jpg",
+          "worksFor": { "@id": "https://cuclau.de/#org" }
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Audit", "description": "Two weeks inside your repos, pipelines and ticket history. You get a ranked list of automation targets, each with an estimated saving and a rough cost to build." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workflow Automation", "description": "We build what the audit found: automated delivery pipelines, code review, testing, and the business processes around them. Agents where they earn their keep, ordinary scripts everywhere else." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Infrastructure Readiness", "description": "Model access, data plumbing, monitoring and cost control, so the AI systems we build keep working after we hand them over." } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cuclau.de/#website",
+      "url": "https://cuclau.de/",
+      "name": "Cuclau.de",
+      "inLanguage": ["en", "de", "be", "pl"],
+      "publisher": { "@id": "https://cuclau.de/#org" }
+    }
+  ]
+}
+</script>
+
+<script>
+// ---- contact form: no backend, so hand off to the visitor's mail client ----
+(function () {
+  var CONTACT_EMAIL = 'contact@cuclau.de';
+  var form = document.getElementById('contact-form');
+  var box = document.getElementById('contact-box');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var name = document.getElementById('f-name').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var msg = document.getElementById('f-msg').value.trim();
+
+    var body = 'Name: ' + name + '\n' + 'Email: ' + email + '\n\n' + msg + '\n';
+    window.location.href = 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent('Cuclau.de enquiry — ' + name) +
+      '&body=' + encodeURIComponent(body);
+
+    box.classList.add('is-sent');
+  });
+})();
+
+// ---- full-page particle mesh ----
+// Everything below works in CSS pixels, not normalised 0..1 coordinates. That
+// matters: the page is several thousand pixels tall, and a normalised link
+// threshold would stretch vertically with the canvas, giving long smeared
+// diagonals instead of a mesh. Pixel space keeps the weave even top to bottom.
+(function () {
+  var canvas = document.getElementById('particles');
+  if (!canvas || !canvas.getContext) return;
+
+  var LINK = 130;      // px — dots closer than this get joined
+  var SPACING = 150;   // px — one dot per SPACING² of page, so density is constant
+  var MAX_DOTS = 320;  // ceiling, so a very long page can't tank the frame rate
+  var SPEED = 0.05;    // px per frame
+
+  var ctx = canvas.getContext('2d');
+  var w = 0, h = 0, pts = [];
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pageHeight() {
+    var d = document.documentElement, b = document.body;
+    return Math.max(d.scrollHeight, b.scrollHeight, d.clientHeight);
+  }
+
+  function layout() {
+    var cssW = document.documentElement.clientWidth;
+    var cssH = pageHeight();
+    if (cssW === w && cssH === h) return false;
+
+    w = cssW; h = cssH;
+    canvas.style.height = h + 'px';
+    canvas.width = w;
+    canvas.height = h;
+
+    var want = Math.min(MAX_DOTS, Math.max(24, Math.round((w * h) / (SPACING * SPACING))));
+    while (pts.length > want) pts.pop();
+    while (pts.length < want) {
+      pts.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 2 * SPEED,
+        vy: (Math.random() - 0.5) * 2 * SPEED
+      });
+    }
+    // Keep any surviving dots inside the new box.
+    for (var i = 0; i < pts.length; i++) {
+      if (pts[i].x > w) pts[i].x = Math.random() * w;
+      if (pts[i].y > h) pts[i].y = Math.random() * h;
+    }
+    return true;
+  }
+
+  function isDark() {
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function step() {
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    var c = isDark() ? '167,139,250' : '109,40,217';
+    var n = pts.length;
+
+    for (var a = 0; a < n; a++) {
+      var p1 = pts[a];
+      for (var b = a + 1; b < n; b++) {
+        var p2 = pts[b];
+        var dx = p1.x - p2.x;
+        if (dx > LINK || dx < -LINK) continue;   // cheap reject before the sqrt
+        var dy = p1.y - p2.y;
+        if (dy > LINK || dy < -LINK) continue;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK) {
+          // Slightly heavier than the design's originals so the mesh still
+          // reads through the frosted content column (backdrop-filter on
+          // body > .wrap) — that blur eats contrast.
+          ctx.strokeStyle = 'rgba(' + c + ',' + ((1 - d / LINK) * 0.24).toFixed(3) + ')';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle = 'rgba(' + c + ',0.65)';
+    for (var k = 0; k < n; k++) {
+      ctx.fillRect(pts[k].x - 2, pts[k].y - 2, 4, 4);
+    }
+  }
+
+  layout();
+
+  function tick() {
+    if (!canvas.isConnected) return;
+    step();
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  // Re-measure when the page reflows — resize, font swap, form state change.
+  var pending;
+  function remeasure() {
+    clearTimeout(pending);
+    pending = setTimeout(function () { if (layout() && still) draw(); }, 120);
+  }
+  window.addEventListener('resize', remeasure);
+  window.addEventListener('load', remeasure);
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);
+
+  // Reduced motion: keep the mesh, just don't animate it.
+  if (still) draw(); else tick();
+})();
+</script>
+</body>
+</html>

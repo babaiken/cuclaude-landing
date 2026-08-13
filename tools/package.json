@@ -1,0 +1,18 @@
+{
+  "name": "cuclaude",
+  "version": "1.0.0",
+  "description": "",
+  "main": "i18n.data.js",
+  "scripts": {
+    "build": "node build-i18n.js",
+    "verify": "node verify-i18n-build.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cheerio": "^1.2.0"
+  }
+}

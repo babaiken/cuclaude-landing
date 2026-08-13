@@ -1,0 +1,10 @@
+# Node dependencies (reproducible via `npm install` in tools/)
+tools/node_modules/
+
+# Claude Code local settings
+.claude/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
