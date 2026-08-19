@@ -282,6 +282,7 @@
   .methods .tag { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
   .methods .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 23px; margin-bottom: 8px; }
   .methods .desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-60); }
+  .methods.stack { grid-template-columns: repeat(4, 1fr); }
 
   /* ---- cost-of-waiting chart ---- */
   .chart-box { border: 1px solid var(--line); position: relative; padding: 36px 32px 24px; }
@@ -413,7 +414,7 @@
     .coverage { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 980px) {
-    .services, .stats, .methods { grid-template-columns: repeat(2, 1fr); }
+    .services, .stats, .methods, .methods.stack { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .contact-grid { grid-template-columns: 1fr; gap: 36px; }
     .edge { grid-template-columns: 1fr; gap: 32px; }
@@ -427,7 +428,7 @@
     .wrap { padding: 0 20px; }
     .hero { padding: 72px 0 64px; }
     .pad-top { padding-top: 72px; }
-    .services, .stats, .steps, .methods { grid-template-columns: 1fr; }
+    .services, .stats, .steps, .methods, .methods.stack { grid-template-columns: 1fr; }
     .stats { padding: 36px 24px; }
     .chart-box { padding: 24px 16px 18px; }
     .contact-grid { padding: 36px 24px; }
@@ -469,7 +470,7 @@
     <section class="hero">
       <div class="eyebrow mono"><i></i><span data-i18n="badge">AI TRANSFORMATION, RUN BY ENGINEERS</span></div>
       <h1><span data-i18n="heroA">Software, rebuilt on an </span><em data-i18n="heroHl">AI-first</em><span data-i18n="heroB"> foundation.</span></h1>
-      <p data-i18n="heroP">We're ten senior engineers who find where your software delivery loses time and money, then rebuild those parts around AI. An engagement starts with a two-week audit and ends with automation running in production.</p>
+      <p data-i18n="heroP">We're ten senior engineers. We find the places where your software delivery loses time and money, then rebuild them around AI. An engagement starts with a two-week audit and ends with automation running in production — not with a slide deck.</p>
       <div class="cta-row">
         <a class="btn" href="#contact" data-i18n="cta">Book a two-week audit</a>
         <span class="cta-note mono" data-i18n="heroStats">The people who reply are the ones who'll do the work.</span>
@@ -509,7 +510,7 @@
       <span class="kicker mono" data-i18n="methodKicker">/ METHOD</span>
       <h2 data-i18n="methodTitle">How we build</h2>
     </div>
-    <p class="sec-intro" data-i18n="methodIntro">Six practices we use on every engagement, and what each one means for you in practice.</p>
+    <p class="sec-intro" data-i18n="methodIntro">Six practices we bring to every engagement — and what each one actually buys you.</p>
     <div class="methods" data-i18n-list="methods">
       <div>
         <div class="tag mono">SDD</div>
@@ -549,7 +550,7 @@
       <span class="kicker mono" data-i18n="gapKicker">/ THE GAP</span>
       <h2 data-i18n="gapTitle">What waiting costs you</h2>
     </div>
-    <p class="sec-intro" data-i18n="gapIntro">The shape is the same in every audit we run: the cost of the current process keeps climbing, while an automated one levels off after a short ramp-up. How wide the gap gets differs from company to company, and that is exactly what the audit measures.</p>
+    <p class="sec-intro" data-i18n="gapIntro">Every audit we've done so far shows the same shape: the current process gets a bit more expensive every month, while the automated one flattens out after a short ramp-up. How wide the gap grows differs from company to company. Putting your own number on it is what the audit is for.</p>
     <div class="chart-box">
       <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
       <span class="corner c-bl">+</span><span class="corner c-br">+</span>
@@ -613,7 +614,7 @@
       <div>
         <span class="kicker mono" data-i18n="edgeKicker">/ THE EDGE</span>
         <h2 data-i18n="edgeTitle">AI-native from day one. Idea to production, one team.</h2>
-        <p data-i18n="edgeIntro">Cuclau.de was started by five engineers who spent years shipping software the traditional way and decided the AI-first way deserved a company built around it from scratch. The same ten people take a raw idea through architecture, build and production, and have done so across fintech, logistics, retail, healthcare and manufacturing.</p>
+        <p data-i18n="edgeIntro">Five of us spent years shipping software the traditional way before starting Cuclau.de — a company built AI-first from day one, because bolting AI onto old habits never really worked. The same ten people take a raw idea through architecture, build and production; between us we've done it in fintech, logistics, retail, healthcare and manufacturing.</p>
       </div>
       <ul class="edge-list" data-i18n-list="edge">
         <li>
@@ -673,7 +674,7 @@
       <span class="kicker mono" data-i18n="coverageKicker">/ COVERAGE</span>
       <h2 data-i18n="coverageTitle">Everything covered. One team.</h2>
     </div>
-    <p class="sec-intro" data-i18n="coverageIntro">Every discipline a project needs sits inside the same ten people: project management, product, development, data, infrastructure and QA. Nothing is subcontracted, and nothing falls into the gap between vendors.</p>
+    <p class="sec-intro" data-i18n="coverageIntro">Every discipline a project needs sits inside the same ten people: project management, product, development, data, infrastructure and QA. Nothing is subcontracted, so nothing gets lost between vendors.</p>
     <ul class="coverage" data-i18n-list="coverage">
       <li>
         <span class="num mono">A</span>
@@ -718,6 +719,36 @@
         </div>
       </li>
     </ul>
+  </section>
+
+  <section id="stack" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="stackKicker">/ STACK</span>
+      <h2 data-i18n="stackTitle">What we build with</h2>
+    </div>
+    <p class="sec-intro" data-i18n="stackIntro">Full-stack in the literal sense: the same ten people cover backend, web, mobile, infrastructure and the AI layer on top. This is the stack we're fastest in.</p>
+    <div class="methods stack" data-i18n-list="stack">
+      <div>
+        <div class="tag mono">BACKEND</div>
+        <div class="title">.NET &amp; C#</div>
+        <div class="desc">Where most of our backend hours have gone: APIs, distributed systems and integrations that have to survive years of real load. Deliberately boring technology — this is the layer that isn't allowed to be exciting.</div>
+      </div>
+      <div>
+        <div class="tag mono">WEB &amp; MOBILE</div>
+        <div class="title">TypeScript, Swift &amp; Kotlin</div>
+        <div class="desc">Web frontends in TypeScript, native iOS and Android in Swift and Kotlin — built by the same people who build the API underneath, which is why the two rarely argue.</div>
+      </div>
+      <div>
+        <div class="tag mono">DEVOPS</div>
+        <div class="title">Cloud, CI/CD &amp; IaC</div>
+        <div class="desc">Containers, infrastructure as code, pipelines and monitoring. Whatever we set up for you is something we already run ourselves; we're our own first customer.</div>
+      </div>
+      <div>
+        <div class="tag mono">AI / ML</div>
+        <div class="title">Models, Agents &amp; RAG</div>
+        <div class="desc">Frontier model APIs in production, agent pipelines, RAG and vector search — plus the evals that tell us honestly whether any of it works.</div>
+      </div>
+    </div>
   </section>
 
   <section id="team" class="pad-top">
@@ -784,7 +815,7 @@
         <div class="body">
           <span class="num mono">+5</span>
           <h3 class="title">…and five more engineers</h3>
-          <div class="desc">Senior developers across backend, frontend, data and infrastructure. No juniors learning on your budget.</div>
+          <div class="desc">Senior developers across backend, frontend, data and infrastructure. Everyone here has shipped production systems for years.</div>
         </div>
       </li>
     </ul>
@@ -797,7 +828,7 @@
       <div>
         <span class="kicker mono" data-i18n="contactKicker">/ CONTACT</span>
         <h2 data-i18n="contactTitle">Tell us what's slowing you down.</h2>
-        <p data-i18n="contactIntro">One message is enough. You'll get a reply from one of the founders within a business day, usually with a proposed audit scope rather than a sales pitch.</p>
+        <p data-i18n="contactIntro">One message is enough. One of the founders will reply within a business day — usually with a proposed audit scope, not a sales pitch.</p>
         <div class="contact-mail mono"><span data-i18n="orEmail">OR EMAIL US DIRECTLY</span><br><a href="mailto:contact@cuclau.de">CONTACT@CUCLAU.DE</a></div>
       </div>
       <div id="contact-box">

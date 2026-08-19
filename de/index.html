@@ -282,6 +282,7 @@
   .methods .tag { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
   .methods .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 23px; margin-bottom: 8px; }
   .methods .desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-60); }
+  .methods.stack { grid-template-columns: repeat(4, 1fr); }
 
   /* ---- cost-of-waiting chart ---- */
   .chart-box { border: 1px solid var(--line); position: relative; padding: 36px 32px 24px; }
@@ -413,7 +414,7 @@
     .coverage { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 980px) {
-    .services, .stats, .methods { grid-template-columns: repeat(2, 1fr); }
+    .services, .stats, .methods, .methods.stack { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .contact-grid { grid-template-columns: 1fr; gap: 36px; }
     .edge { grid-template-columns: 1fr; gap: 32px; }
@@ -427,7 +428,7 @@
     .wrap { padding: 0 20px; }
     .hero { padding: 72px 0 64px; }
     .pad-top { padding-top: 72px; }
-    .services, .stats, .steps, .methods { grid-template-columns: 1fr; }
+    .services, .stats, .steps, .methods, .methods.stack { grid-template-columns: 1fr; }
     .stats { padding: 36px 24px; }
     .chart-box { padding: 24px 16px 18px; }
     .contact-grid { padding: 36px 24px; }
@@ -469,7 +470,7 @@
     <section class="hero">
       <div class="eyebrow mono"><i></i><span data-i18n="badge">KI-TRANSFORMATION, GEFÜHRT VON INGENIEUREN</span></div>
       <h1><span data-i18n="heroA">Software, neu gebaut auf einem </span><em data-i18n="heroHl">AI-first</em><span data-i18n="heroB"> Fundament.</span></h1>
-      <p data-i18n="heroP">Wir sind zehn Senior-Ingenieure. Wir finden, wo Ihre Softwareentwicklung Zeit und Geld verliert, und bauen diese Stellen um KI herum neu. Ein Engagement beginnt mit einem zweiwöchigen Audit und endet mit Automatisierung, die in Produktion läuft.</p>
+      <p data-i18n="heroP">Wir sind zehn Senior-Ingenieure. Wir finden die Stellen, an denen Ihre Softwareentwicklung Zeit und Geld verliert, und bauen sie um KI herum neu. Ein Engagement beginnt mit einem zweiwöchigen Audit und endet mit Automatisierung, die in Produktion läuft — nicht mit einem Foliensatz.</p>
       <div class="cta-row">
         <a class="btn" href="#contact" data-i18n="cta">Zweiwöchiges Audit anfragen</a>
         <span class="cta-note mono" data-i18n="heroStats">Es antworten die Leute, die nachher auch die Arbeit machen.</span>
@@ -509,7 +510,7 @@
       <span class="kicker mono" data-i18n="methodKicker">/ METHODE</span>
       <h2 data-i18n="methodTitle">Wie wir bauen</h2>
     </div>
-    <p class="sec-intro" data-i18n="methodIntro">Sechs Praktiken, mit denen wir in jedem Engagement arbeiten, und was jede davon konkret für Sie bedeutet.</p>
+    <p class="sec-intro" data-i18n="methodIntro">Sechs Praktiken, die wir in jedes Engagement mitbringen — und was jede davon Ihnen konkret bringt.</p>
     <div class="methods" data-i18n-list="methods">
       <div>
         <div class="tag mono">SDD</div>
@@ -549,7 +550,7 @@
       <span class="kicker mono" data-i18n="gapKicker">/ DIE LÜCKE</span>
       <h2 data-i18n="gapTitle">Was Sie das Warten kostet</h2>
     </div>
-    <p class="sec-intro" data-i18n="gapIntro">Die Form ist in jedem Audit dieselbe: Die Kosten des aktuellen Prozesses steigen weiter, ein automatisierter flacht nach kurzem Anlauf ab. Wie breit die Lücke wird, unterscheidet sich von Firma zu Firma. Genau das misst das Audit.</p>
+    <p class="sec-intro" data-i18n="gapIntro">Jedes Audit, das wir bisher gemacht haben, zeigt dieselbe Form: Der aktuelle Prozess wird jeden Monat etwas teurer, der automatisierte flacht nach kurzem Anlauf ab. Wie breit die Lücke wird, ist von Firma zu Firma verschieden. Ihre eigene Zahl daran zu schreiben — dafür ist das Audit da.</p>
     <div class="chart-box">
       <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
       <span class="corner c-bl">+</span><span class="corner c-br">+</span>
@@ -613,7 +614,7 @@
       <div>
         <span class="kicker mono" data-i18n="edgeKicker">/ DER VORSPRUNG</span>
         <h2 data-i18n="edgeTitle">KI-nativ seit Tag eins. Von der Idee bis zur Produktion, ein Team.</h2>
-        <p data-i18n="edgeIntro">Cuclau.de wurde von fünf Ingenieuren gegründet, die jahrelang Software auf die klassische Art ausgeliefert haben und fanden, dass die AI-first-Arbeitsweise eine von Grund auf darum gebaute Firma verdient. Dieselben zehn Leute führen eine rohe Idee durch Architektur, Build und Produktion, und das in Fintech, Logistik, Handel, Gesundheit und Fertigung.</p>
+        <p data-i18n="edgeIntro">Fünf von uns haben jahrelang Software auf die klassische Art ausgeliefert, bevor sie Cuclau.de gegründet haben — AI-first von Tag eins, weil KI auf alte Gewohnheiten aufzuschrauben nie richtig funktioniert hat. Dieselben zehn Leute führen eine rohe Idee durch Architektur, Build und Produktion; zusammengenommen haben wir das in Fintech, Logistik, Handel, Gesundheit und Fertigung getan.</p>
       </div>
       <ul class="edge-list" data-i18n-list="edge">
         <li>
@@ -673,7 +674,7 @@
       <span class="kicker mono" data-i18n="coverageKicker">/ ABDECKUNG</span>
       <h2 data-i18n="coverageTitle">Alles abgedeckt. Ein Team.</h2>
     </div>
-    <p class="sec-intro" data-i18n="coverageIntro">Jede Disziplin, die ein Projekt braucht, sitzt in denselben zehn Leuten: Projektmanagement, Produkt, Entwicklung, Daten, Infrastruktur und QA. Nichts wird untervergeben, nichts fällt zwischen Dienstleister.</p>
+    <p class="sec-intro" data-i18n="coverageIntro">Jede Disziplin, die ein Projekt braucht, sitzt in denselben zehn Leuten: Projektmanagement, Produkt, Entwicklung, Daten, Infrastruktur und QA. Nichts wird untervergeben, also geht nichts zwischen Dienstleistern verloren.</p>
     <ul class="coverage" data-i18n-list="coverage">
       <li>
         <span class="num mono">A</span>
@@ -718,6 +719,36 @@
         </div>
       </li>
     </ul>
+  </section>
+
+  <section id="stack" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="stackKicker">/ STACK</span>
+      <h2 data-i18n="stackTitle">Womit wir bauen</h2>
+    </div>
+    <p class="sec-intro" data-i18n="stackIntro">Full-Stack im wörtlichen Sinn: Dieselben zehn Leute decken Backend, Web, Mobile, Infrastruktur und die KI-Schicht darüber ab. Das ist der Stack, in dem wir am schnellsten sind.</p>
+    <div class="methods stack" data-i18n-list="stack">
+      <div>
+        <div class="tag mono">BACKEND</div>
+        <div class="title">.NET &amp; C#</div>
+        <div class="desc">Hier stecken die meisten unserer Backend-Stunden: APIs, verteilte Systeme und Integrationen, die Jahre unter echter Last durchhalten müssen. Bewusst langweilige Technologie — diese Schicht darf nicht aufregend sein.</div>
+      </div>
+      <div>
+        <div class="tag mono">WEB &amp; MOBILE</div>
+        <div class="title">TypeScript, Swift &amp; Kotlin</div>
+        <div class="desc">Web-Frontends in TypeScript, natives iOS und Android in Swift und Kotlin — gebaut von denselben Leuten, die auch die API darunter bauen. Deshalb streiten sich die beiden selten.</div>
+      </div>
+      <div>
+        <div class="tag mono">DEVOPS</div>
+        <div class="title">Cloud, CI/CD &amp; IaC</div>
+        <div class="desc">Container, Infrastructure as Code, Pipelines und Monitoring. Was wir bei Ihnen aufsetzen, betreiben wir längst für uns selbst; wir sind unser eigener erster Kunde.</div>
+      </div>
+      <div>
+        <div class="tag mono">AI / ML</div>
+        <div class="title">Modelle, Agenten &amp; RAG</div>
+        <div class="desc">Frontier-Modell-APIs in Produktion, Agenten-Pipelines, RAG und Vektorsuche — plus die Evals, die uns ehrlich sagen, ob davon etwas funktioniert.</div>
+      </div>
+    </div>
   </section>
 
   <section id="team" class="pad-top">
@@ -784,7 +815,7 @@
         <div class="body">
           <span class="num mono">+5</span>
           <h3 class="title">…und fünf weitere Ingenieure</h3>
-          <div class="desc">Senior-Entwickler für Backend, Frontend, Daten und Infrastruktur. Keine Junioren, die auf Ihre Rechnung lernen.</div>
+          <div class="desc">Senior-Entwickler für Backend, Frontend, Daten und Infrastruktur. Jeder von ihnen liefert seit Jahren Produktionssysteme aus.</div>
         </div>
       </li>
     </ul>
@@ -797,7 +828,7 @@
       <div>
         <span class="kicker mono" data-i18n="contactKicker">/ KONTAKT</span>
         <h2 data-i18n="contactTitle">Sagen Sie uns, was Sie bremst.</h2>
-        <p data-i18n="contactIntro">Eine Nachricht genügt. Sie bekommen innerhalb eines Werktags eine Antwort von einem der Gründer, meist mit einem vorgeschlagenen Audit-Scope statt eines Sales-Pitchs.</p>
+        <p data-i18n="contactIntro">Eine Nachricht genügt. Einer der Gründer antwortet innerhalb eines Werktags — meist mit einem vorgeschlagenen Audit-Scope, nicht mit einem Sales-Pitch.</p>
         <div class="contact-mail mono"><span data-i18n="orEmail">ODER SCHREIBEN SIE UNS DIREKT</span><br><a href="mailto:contact@cuclau.de">CONTACT@CUCLAU.DE</a></div>
       </div>
       <div id="contact-box">

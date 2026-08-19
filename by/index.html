@@ -282,6 +282,7 @@
   .methods .tag { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
   .methods .title { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 23px; margin-bottom: 8px; }
   .methods .desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-60); }
+  .methods.stack { grid-template-columns: repeat(4, 1fr); }
 
   /* ---- cost-of-waiting chart ---- */
   .chart-box { border: 1px solid var(--line); position: relative; padding: 36px 32px 24px; }
@@ -413,7 +414,7 @@
     .coverage { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 980px) {
-    .services, .stats, .methods { grid-template-columns: repeat(2, 1fr); }
+    .services, .stats, .methods, .methods.stack { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .contact-grid { grid-template-columns: 1fr; gap: 36px; }
     .edge { grid-template-columns: 1fr; gap: 32px; }
@@ -427,7 +428,7 @@
     .wrap { padding: 0 20px; }
     .hero { padding: 72px 0 64px; }
     .pad-top { padding-top: 72px; }
-    .services, .stats, .steps, .methods { grid-template-columns: 1fr; }
+    .services, .stats, .steps, .methods, .methods.stack { grid-template-columns: 1fr; }
     .stats { padding: 36px 24px; }
     .chart-box { padding: 24px 16px 18px; }
     .contact-grid { padding: 36px 24px; }
@@ -469,7 +470,7 @@
     <section class="hero">
       <div class="eyebrow mono"><i></i><span data-i18n="badge">AI-ТРАНСФАРМАЦЫЯ РУКАМІ ІНЖЫНЕРАЎ</span></div>
       <h1><span data-i18n="heroA">Софт, перабудаваны на </span><em data-i18n="heroHl">AI-first</em><span data-i18n="heroB"> падмурку.</span></h1>
-      <p data-i18n="heroP">Мы — дзесяць сеньёр-інжынераў. Мы знаходзім, дзе ваша распрацоўка губляе час і грошы, і перабудоўваем гэтыя месцы вакол AI. Праект пачынаецца з двухтыднёвага аўдыту і заканчваецца аўтаматызацыяй, якая працуе ў прадакшэне.</p>
+      <p data-i18n="heroP">Мы — дзесяць сеньёр-інжынераў. Мы знаходзім месцы, дзе ваша распрацоўка губляе час і грошы, і перабудоўваем іх вакол AI. Праект пачынаецца з двухтыднёвага аўдыту і заканчваецца аўтаматызацыяй, якая працуе ў прадакшэне, — а не прэзентацыяй.</p>
       <div class="cta-row">
         <a class="btn" href="#contact" data-i18n="cta">Замовіць двухтыднёвы аўдыт</a>
         <span class="cta-note mono" data-i18n="heroStats">Адказваюць тыя ж людзі, якія потым будуць рабіць працу.</span>
@@ -509,7 +510,7 @@
       <span class="kicker mono" data-i18n="methodKicker">/ МЕТАД</span>
       <h2 data-i18n="methodTitle">Як мы будуем</h2>
     </div>
-    <p class="sec-intro" data-i18n="methodIntro">Шэсць практык, якія мы выкарыстоўваем у кожным праекце, і што кожная з іх значыць для вас на практыцы.</p>
+    <p class="sec-intro" data-i18n="methodIntro">Шэсць практык, якія мы прыносім у кожны праект, — і што кожная з іх рэальна вам дае.</p>
     <div class="methods" data-i18n-list="methods">
       <div>
         <div class="tag mono">SDD</div>
@@ -549,7 +550,7 @@
       <span class="kicker mono" data-i18n="gapKicker">/ РАЗРЫЎ</span>
       <h2 data-i18n="gapTitle">Колькі каштуе чаканне</h2>
     </div>
-    <p class="sec-intro" data-i18n="gapIntro">Форма аднолькавая ў кожным аўдыце: выдаткі цяперашняга працэсу растуць далей, аўтаматызаваны пасля кароткага разгону выраўноўваецца. Наколькі шырокім будзе разрыў, залежыць ад кампаніі — якраз гэта аўдыт і вымярае.</p>
+    <p class="sec-intro" data-i18n="gapIntro">Кожны аўдыт, які мы дагэтуль рабілі, паказвае адну і тую ж форму: цяперашні працэс штомесяц робіцца крыху даражэйшым, а аўтаматызаваны пасля кароткага разгону выраўноўваецца. Наколькі шырокім вырасце разрыў — у кожнай кампаніі па-свойму. Паставіць на яго вашу ўласную лічбу — якраз для гэтага аўдыт і патрэбны.</p>
     <div class="chart-box">
       <span class="corner c-tl">+</span><span class="corner c-tr">+</span>
       <span class="corner c-bl">+</span><span class="corner c-br">+</span>
@@ -613,7 +614,7 @@
       <div>
         <span class="kicker mono" data-i18n="edgeKicker">/ ПЕРАВАГА</span>
         <h2 data-i18n="edgeTitle">AI-натыўныя з першага дня. Ад ідэі да прадакшэну — адна каманда.</h2>
-        <p data-i18n="edgeIntro">Cuclau.de заснавалі пяць інжынераў, якія гадамі пастаўлялі софт традыцыйным спосабам і вырашылі, што AI-first падыход заслугоўвае кампаніі, пабудаванай вакол яго з нуля. Тыя ж дзесяць чалавек праводзяць сырую ідэю праз архітэктуру, распрацоўку і прадакшэн — у фінтэху, лагістыцы, рытэйле, медыцыне і вытворчасці.</p>
+        <p data-i18n="edgeIntro">Пяцёра з нас гадамі пастаўлялі софт традыцыйным спосабам, перш чым заснаваць Cuclau.de — кампанію, AI-first з першага дня, бо прыкручваць AI да старых звычак ніколі талкам не працавала. Тыя ж дзесяць чалавек праводзяць сырую ідэю праз архітэктуру, распрацоўку і прадакшэн; на ўсіх разам мы рабілі гэта ў фінтэху, лагістыцы, рытэйле, медыцыне і вытворчасці.</p>
       </div>
       <ul class="edge-list" data-i18n-list="edge">
         <li>
@@ -673,7 +674,7 @@
       <span class="kicker mono" data-i18n="coverageKicker">/ ПАКРЫЦЦЁ</span>
       <h2 data-i18n="coverageTitle">Закрыта ўсё. Адна каманда.</h2>
     </div>
-    <p class="sec-intro" data-i18n="coverageIntro">Кожная патрэбная праекту дысцыпліна жыве ў тых самых дзесяці людзях: праектнае кіраванне, прадукт, распрацоўка, дадзеныя, інфраструктура і QA. Нічога не аддаём субпадрадчыкам, нішто не правальваецца паміж вендарамі.</p>
+    <p class="sec-intro" data-i18n="coverageIntro">Кожная патрэбная праекту дысцыпліна жыве ў тых самых дзесяці людзях: праектнае кіраванне, прадукт, распрацоўка, дадзеныя, інфраструктура і QA. Нічога не аддаём субпадрадчыкам, таму нішто не губляецца паміж вендарамі.</p>
     <ul class="coverage" data-i18n-list="coverage">
       <li>
         <span class="num mono">A</span>
@@ -718,6 +719,36 @@
         </div>
       </li>
     </ul>
+  </section>
+
+  <section id="stack" class="pad-top">
+    <div class="sec-head" style="margin-bottom: 8px;">
+      <span class="kicker mono" data-i18n="stackKicker">/ СТЭК</span>
+      <h2 data-i18n="stackTitle">З чым мы будуем</h2>
+    </div>
+    <p class="sec-intro" data-i18n="stackIntro">Full-stack у літаральным сэнсе: тыя ж дзесяць чалавек закрываюць бэкенд, вэб, мабайл, інфраструктуру і AI-слой зверху. Вось стэк, у якім мы найхутчэйшыя.</p>
+    <div class="methods stack" data-i18n-list="stack">
+      <div>
+        <div class="tag mono">БЭКЕНД</div>
+        <div class="title">.NET і C#</div>
+        <div class="desc">Сюды пайшла большасць нашых бэкенд-гадзін: API, размеркаваныя сістэмы і інтэграцыі, якія мусяць гадамі трымаць рэальную нагрузку. Наўмысна сумная тэхналогія — гэтаму слою нельга быць займальным.</div>
+      </div>
+      <div>
+        <div class="tag mono">ВЭБ І МАБАЙЛ</div>
+        <div class="title">TypeScript, Swift і Kotlin</div>
+        <div class="desc">Вэб-фронтэнды на TypeScript, натыўныя iOS і Android на Swift і Kotlin — іх будуюць тыя ж людзі, што і API пад імі. Таму гэтыя два слаі рэдка спрачаюцца.</div>
+      </div>
+      <div>
+        <div class="tag mono">DEVOPS</div>
+        <div class="title">Воблака, CI/CD і IaC</div>
+        <div class="desc">Кантэйнеры, infrastructure as code, пайплайны і маніторынг. Усё, што мы наладжваем вам, мы ўжо даўно ганяем у сябе; мы — свой уласны першы кліент.</div>
+      </div>
+      <div>
+        <div class="tag mono">AI / ML</div>
+        <div class="title">Мадэлі, агенты і RAG</div>
+        <div class="desc">Франтырныя мадэльныя API у прадакшэне, агентныя пайплайны, RAG і вектарны пошук — плюс evals, якія сумленна кажуць нам, ці працуе гэта ўсё.</div>
+      </div>
+    </div>
   </section>
 
   <section id="team" class="pad-top">
@@ -784,7 +815,7 @@
         <div class="body">
           <span class="num mono">+5</span>
           <h3 class="title">…і яшчэ пяць інжынераў</h3>
-          <div class="desc">Сеньёр-распрацоўшчыкі: бэкенд, фронтэнд, дадзеныя, інфраструктура. Ніякіх джуніёраў, якія вучацца за ваш кошт.</div>
+          <div class="desc">Сеньёр-распрацоўшчыкі: бэкенд, фронтэнд, дадзеныя, інфраструктура. Кожны з іх гадамі пастаўляе сістэмы ў прадакшэн.</div>
         </div>
       </li>
     </ul>
@@ -797,7 +828,7 @@
       <div>
         <span class="kicker mono" data-i18n="contactKicker">/ КАНТАКТ</span>
         <h2 data-i18n="contactTitle">Раскажыце, што вас тармозіць.</h2>
-        <p data-i18n="contactIntro">Аднаго паведамлення дастаткова. На працягу працоўнага дня вам адкажа адзін з заснавальнікаў — звычайна з прапановай скоўпу аўдыту, а не з продажным пітчам.</p>
+        <p data-i18n="contactIntro">Аднаго паведамлення дастаткова. Адзін з заснавальнікаў адкажа на працягу працоўнага дня — звычайна з прапановай скоўпу аўдыту, а не з продажным пітчам.</p>
         <div class="contact-mail mono"><span data-i18n="orEmail">АБО НАПІШЫЦЕ НАМ НАЎПРОСТ</span><br><a href="mailto:contact@cuclau.de">CONTACT@CUCLAU.DE</a></div>
       </div>
       <div id="contact-box">
