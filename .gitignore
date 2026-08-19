@@ -1,5 +1,5 @@
-# Node dependencies (reproducible via `npm install` in tools/)
-tools/node_modules/
+# Tools folder (local build/dev tooling)
+tools/
 
 # Claude Code local settings
 .claude/
